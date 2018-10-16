@@ -1,0 +1,42 @@
+# Summary
+The Concept of Operations or "ConOps" is the narrative of using the AgOpen software and related hardware ("the system"). It describes, at a high level, the desired behavior and interactions with the system and serves as a guide for development of requirements, controls, designs, and tests. 
+
+# Definitions
+The key words "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", and "MAY" in this document are to be interpreted as described in the IETF RFC 2119 as found at http://www.ietf.org/rfc/rfc2119.txt. "MUST", "MUST NOT", "REQUIRED", "RECOMMENDED",  and "OPTIONAL" are not to be used in this document. 
+
+**Vehicle:** The equipment that includes motor and drive, steering, and mounting points. A typical example would be a tractor or the base of a combine.
+
+**Implement:** The tool attached to the vehicle that performs the work. Examples include plows, floats, harrows, planters, spray booms, and combine decks. Note that this may or may not be separable from the vehicle
+
+**IMU:** Inertial Measurement Unit- a suite of sensors that are used to detect rotation and acceleration. Typically include multi-axis accelerometers, gyroscopes, and magnetometers. Provide raw, unfused readings in most cases.
+
+**MARG:** Magnetic, Angular Rate, and Gravity - a sensor suite that detects multi-axis acceleration, rotation, and magnetic heading. Often used as synonym for IMU, sometimes incorrectly used to refer to AHRS.
+
+**AHRS:** Attitude and Heading Reference System - a system that uses IMU/MARG sensors along with data fusion, filtering, and processing to provide roll, pitch, yaw, and direction information.
+
+**GNSS:** Global Navigation Satellite System - any of GPS, GLONASS, Galileo, Beidou, etc systems that use satellite signals to localize a receiver's position on Earth.
+
+**dGNSS:** Differential GNSS - a GNSS system that uses wide area correction signals to improve spatial resolution
+
+**RTK-GNSS:** Real-Time Kinetic GNSS - a GNSS system that uses a second, local base-station base-station receiver which is at a well known position. The base-station communicates correction data to RTK-enabled receivers in the area improving the spatial resolution beyond that of dGNSS
+
+# System Installation
+The user SHOULD be able to install the software package ("AgOpen") on standard x86 computer hardware with a host OS of Windows, Linux, or MacOS. "AgOpen" MAY be install able on an embedded system (e.g. a raspberry pi). Self contained installer containing all dependencies MAY be provided for Windows 7 and 10, Linux Ubuntu 18.04 LTS, and MacOS 10.13 and 10.14.
+
+Additional hardware MAY be necessary to be installed on the vehicle to be controlled. This hardware can include GPS, IMU, AHRS, steering motors, and similar. The hardware installation SHOULD NOT interfere with normal operations of the vehicle, require bypassing safety functions, or substantially alter existing systems and subsystems including but not limited to the Engine Control Unit, steering, hydraulics, chassis, and drive train.
+
+A RTK-GNSS base station MAY be required at the site where the vehicle is to be operated.
+
+# System Configuration
+Additional configuration MAY be required the system is installed. This can be divided into vehicle configuration, implement configuration, and field configuration. 
+
+## Vehicle Configuration
+Post installation calibration and configuration SHOULD be done for all attached sensors, in-situ where possible. Any resulting calibration constants SHALL be manually editable but SHOULD be settable using automated and machine-guided calibration procedures. These calibrations MAY be vehicle dependent, but SHOULD NOT be time or temperature dependent.
+
+## Implement Configuration
+The implement(s) to be used similarly require settings and definitions. These MAY include such information as hitch length and type, width, available work switches, etc. An implement MAY have controllable units exposed as work-switches, where each switch controls work done over a specified region of the implement.
+
+## Field Configuration
+Each field SHALL be defined by a set of geo-coordinates that SHALL be settable by driving the edge of the field in the vehicle and MAY be entered by e.g. , construction of a shape file using QGIS or similar, construction of a KML file using Google Earth of similar, or GNSS based survey points. Additional information regarding "no-travel" zones, headlands/turn-rows, etc. MAY be supported
+
+# Typical Usage
