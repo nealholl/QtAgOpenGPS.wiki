@@ -37,6 +37,14 @@ Post installation calibration and configuration SHOULD be done for all attached 
 The implement(s) to be used similarly require settings and definitions. These MAY include such information as hitch length and type, width, available work switches, etc. An implement MAY have controllable units exposed as work-switches, where each switch controls work done over a specified region of the implement.
 
 ## Field Configuration
-Each field SHALL be defined by a set of geo-coordinates that SHALL be settable by driving the edge of the field in the vehicle and MAY be entered by e.g. , construction of a shape file using QGIS or similar, construction of a KML file using Google Earth of similar, or GNSS based survey points. Additional information regarding "no-travel" zones, headlands/turn-rows, etc. MAY be supported
+Each field SHALL be defined by a set of geo-coordinates that SHALL be settable by driving the edge of the field in the vehicle and MAY be entered by e.g. , construction of a shape file using QGIS or similar, construction of a KML file using Google Earth of similar, or GNSS based survey points. Additional information regarding "no-travel" zones, headlands/turn-rows, pathing information, etc. MAY be supported
 
 # Typical Usage
+The three typical use-cases for AgOpen are described here as exemplars. These cases SHALL be supported, but additional operational cases SHOULD be possible. The first case represents the minimal automation case, where an indicator is provided to the operator for when they are on and off course as well as when a work switch should be enabled or disabled. The second increases the automation by steering the vehicle during across/around the field, but does not handle speed, turns, and managing the implement. The final case is a fully autonomous system, where a human operator is not required to be on the vehicle. All steering, implement management, speed, etc. are controlled by the system.
+
+## Light-bar guided manual steer
+In this use-case the operator is in full control of the vehicle and implement at all times. They start the AgOpen system, select the appropriate vehicle, implement, and field. A display SHALL indicate the vehicle position, relative implement position, field boundaries, no-travel zones, and a set of paths to be traversed. The operator SHALL be provided one or more indicators for direction and relative magnitude of steering input required to move the implement to the current path. Additional indicators SHOULD be provided for activation/deactivation/state of the implement when sensible.
+
+## Automated steer, manual turn
+
+## Fully Autonomous
